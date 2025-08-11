@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Detector Music Player</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .btn-mood {
+            margin: 10px;
+            font-size: 18px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎵 Mood Detector - Music Player</h1>
+    <p>Select your current mood and we'll play music for you.</p>
+
+    <button class="btn btn-primary btn-mood" onclick="playMusic('sad')">Sad</button>
+    <button class="btn btn-danger btn-mood" onclick="playMusic('angry')">Angry</button>
+    <button class="btn btn-warning btn-mood" onclick="playMusic('unmotivated')">Unmotivated</button>
+    <button class="btn btn-success btn-mood" onclick="playMusic('happy')">Happy</button>
+    <button class="btn btn-secondary btn-mood" onclick="playMusic('bored')">Bored</button>
+
+    <div id="musicPlayer" style="margin-top:30px;"></div>
+
+    <script>
+        function playMusic(mood) {
+            let musicLinks = {
+                sad: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+                angry: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+                unmotivated: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+                happy: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+                bored: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+            };
+
+            let audio = `<audio controls autoplay>
+                            <source src="${musicLinks[mood]}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                         </audio>`;
+
+            document.getElementById("musicPlayer").innerHTML = audio;
+        }
+    </script>
+
+</body>
+</html>
